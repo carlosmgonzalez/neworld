@@ -1,7 +1,7 @@
-import { auth } from '$lib/auth/auth';
+import { auth } from '$lib/server/auth';
 import type { Handle, RequestEvent } from '@sveltejs/kit';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
-import prisma from './lib/prisma';
+import prisma from '$lib/server/prisma';
 import { env } from '$env/dynamic/private';
 
 const createSession = async (event: RequestEvent) => {

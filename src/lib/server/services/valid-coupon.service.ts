@@ -1,4 +1,4 @@
-import prisma from '$lib/prisma';
+import prisma from '$lib/server/prisma';
 import { json } from '@sveltejs/kit';
 
 export const validCoupon = async (code: string) => {

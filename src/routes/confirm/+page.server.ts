@@ -1,9 +1,9 @@
-import prisma from '$lib/prisma';
+import prisma from '$lib/server/prisma';
 import { error, type Actions } from '@sveltejs/kit';
 import preference from '$lib/mercadopago';
 import { PUBLIC_BASE_URL } from '$env/static/public';
 import type { Coupon } from '@prisma/client';
-import { sendNewEmail } from '$lib/resend/send-new-mail';
+import { sendNewEmail } from '$lib/server/resend/send-new-mail';
 
 export type CreateOrderActionData = {
 	orderId: string;

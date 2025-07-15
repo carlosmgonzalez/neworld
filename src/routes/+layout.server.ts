@@ -1,4 +1,4 @@
-import prisma from '$lib/prisma';
+import prisma from '$lib/server/prisma';
 import type { Session } from '@prisma/client';
 import type { LayoutServerLoad } from './$types';
 
