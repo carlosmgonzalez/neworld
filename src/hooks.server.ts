@@ -45,5 +45,5 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	event.locals.session = session;
 
-	return svelteKitHandler({ event, resolve, auth });
+	return svelteKitHandler({ event, resolve, auth, building: true });
 };

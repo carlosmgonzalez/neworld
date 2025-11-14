@@ -3,7 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { formatPrice } from '$lib/utils/formatters.js';
 	import { BanknoteArrowDown, CircleArrowRight, Loader, ShieldCheck } from '@lucide/svelte';
-	import { DiscountType } from '@prisma/client';
+	import { DiscountType } from '$lib/server/prisma';
 	import type { PageProps } from './$types';
 	import Button from '$lib/components/ui/button/button.svelte';
 	import Input from '$lib/components/ui/input/input.svelte';
@@ -18,16 +18,10 @@
 	let discountAmount = $state(0);
 
 	let subTotalAmount = $state(0);
-	let totalItems = $state(0);
 
 	if (data.cart) {
 		subTotalAmount = data.cart.CartItem.reduce((acc, val) => {
 			acc += val.product.price * val.quantity;
-			return acc;
-		}, 0);
-
-		totalItems = data.cart.CartItem.reduce((acc, val) => {
-			acc += val.quantity;
 			return acc;
 		}, 0);
 	}
@@ -298,7 +292,7 @@
 			>
 				<button
 					type="submit"
-					class={`rounded-lg justify-center flex flex-row items-center py-1 w-full border-1 
+					class={`rounded-lg justify-center flex flex-row items-center py-1 w-full border
 				 ${isLoading['order'] ? 'bg-yellow-400 opacity-50' : 'bg-yellow-400 hover:cursor-pointer hover:bg-yellow-300'} shadow-md  hover:shadow-lg`}
 					disabled={isLoading['order']}
 				>
@@ -315,7 +309,7 @@
 			</form>
 
 			<div class="w-full flex flex-row justify-center items-center gap-2 mt-3">
-				{#each cardImages as imageUrl, image}
+				{#each cardImages as imageUrl, i (i)}
 					<img src={imageUrl} alt="" class="w-10 h-auto rounded-md shadow-md" />
 				{/each}
 			</div>

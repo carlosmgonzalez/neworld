@@ -6,17 +6,20 @@
 	import { PUBLIC_BASE_URL } from '$env/static/public';
 	import Separator from '$lib/components/ui/separator/separator.svelte';
 	import { toast } from 'svelte-sonner';
-	import { goto } from '$app/navigation';
 	import { marked } from 'marked';
 	import ToastSuccessfullyCart from '$lib/components/toast/toast-successfully-cart.svelte';
 	import { enhance } from '$app/forms';
-	import ReviewsCard from '$lib/components/cards/review-card.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
+	import DOMPurify from 'isomorphic-dompurify';
 
 	const { data }: PageProps = $props();
 
 	let quantity = $state(1);
 	let isLoading = $state(false);
+
+	const sanitizedDescription = $derived(
+		DOMPurify.sanitize(marked(data.product?.description || '') as string)
+	);
 </script>
 
 <svelte:head>
@@ -159,21 +162,19 @@
 		</div>
 		<div class="flex flex-col gap-1.5 rounded-lg">
 			<div class="markdown-preview">
-				{@html marked(data.product.description)}
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+				{@html sanitizedDescription}
 			</div>
 		</div>
 		<div class="w-full flex flex-row flex-wrap items-start justify-center mt-10 gap-3">
-			{#each data.product.infoImages as imageUrl}
-				<img src={imageUrl} alt="" class="w-[300px] h-auto rounded-lg shadow-md" />
-			{/each}
-			{#each data.product.ProductInfoImages as image}
-				<img src={image.url} alt="" class="w-[300px] h-auto rounded-lg shadow-md" />
+			{#each data.product.ProductInfoImages as image, i (i)}
+				<img src={image.url} alt="" class="w-[180px] sm:w-[250px] h-auto rounded-lg shadow-md" />
 			{/each}
 		</div>
-		<ul class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-10">
+		<!-- <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-10">
 			{#each data.product.Review as review (review.id)}
 				<ReviewsCard {review} />
 			{/each}
-		</ul>
+		</ul> -->
 	{/if}
 </div>

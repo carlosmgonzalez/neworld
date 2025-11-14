@@ -1,8 +1,7 @@
 <script lang="ts">
-	import type { Product } from '@prisma/client';
+	import type { Product } from '$lib/server/prisma';
 	import { formatPrice } from '$lib/utils/formatters';
 	import * as Card from '$lib/components/ui/card/index';
-	import Button from '$lib/components/ui/button/button.svelte';
 
 	interface Props {
 		product: Product;

@@ -36,7 +36,7 @@
 					<p class="font-light text-center">
 						Una vez realizado el pago, envíanos el comprobante a nuestro whatsapp
 					</p>
-					<div class="w-full h-[1px] bg-neutral-300 my-2"></div>
+					<div class="w-full h-px bg-neutral-300 my-2"></div>
 					<p class="font-semibold">
 						Alias:
 						<span class="font-light">neworld.mp</span>
@@ -60,7 +60,7 @@
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-2 mt-5">
 			<div class="bg-primary/5 rounded-lg shadow-lg">
 				<p class="font-semibold text-center w-full bg-primary/30 rounded-t-md py-1">Productos</p>
-				{#each data.order!.OrderItem as product}
+				{#each data.order!.OrderItem as product (product.id)}
 					<div class="flex flex-row gap-2 p-2 items-center">
 						<img src={product.images[0]} alt="" class="w-[130px] h-auto rounded-lg shadow-md" />
 						<div class="flex flex-col">

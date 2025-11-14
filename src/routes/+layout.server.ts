@@ -1,5 +1,5 @@
 import prisma from '$lib/server/prisma';
-import type { Session } from '@prisma/client';
+import type { Session } from '$lib/server/prisma';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ locals }) => {

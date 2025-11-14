@@ -8,8 +8,9 @@ const config = {
 		adapter: adapter(),
 		alias: {
 			// "@/*": "./src/*"
+			$prisma: './prisma/generated/client'
 		}
-	},
+	}
 };
 
 export default config;

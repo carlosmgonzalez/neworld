@@ -1,7 +1,7 @@
 import prisma from '$lib/server/prisma';
 import type { Actions } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import type { Session } from '@prisma/client';
+import type { Session } from '$lib/server/prisma';
 
 export const load: PageServerLoad = async ({ params }) => {
 	const id = params.slug;
@@ -9,7 +9,8 @@ export const load: PageServerLoad = async ({ params }) => {
 	try {
 		const product = await prisma.product.findUnique({
 			where: {
-				id
+				id,
+				isActive: true
 			},
 			include: {
 				ProductImages: true,

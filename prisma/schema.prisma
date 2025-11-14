@@ -1,5 +1,7 @@
 generator client {
-  provider = "prisma-client-js"
+  provider   = "prisma-client"
+  output     = "./generated/client"
+  engineType = "client"
 }
 
 datasource db {
@@ -7,15 +9,12 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// Tabla de configuraciones en general
 model Config {
   id          Int     @id @default(autoincrement())
-  /// Clave única para identificar el parámetro de configuración (ej: "precio_envio_estandar").
   configKey   String  @unique
-  /// El valor del parámetro de configuración (ej: "5.99").
   value       String
-  /// Tipo de dato del valor (ej: "decimal", "string", "boolean"). Útil para parsear el valor.
   type        String
-  /// Descripción del parámetro para entender su propósito.
   description String?
 }
 

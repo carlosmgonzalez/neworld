@@ -26,7 +26,7 @@
 						<img
 							src={item.product.images[0]}
 							alt={item.product.smallDescription}
-							class="w-[160px] h-auto aspect-square rounded-md"
+							class="w-40 h-auto aspect-square rounded-md"
 						/>
 						<div class="w-full flex flex-col justify-between gap-1 pr-2 md:flex-row md:gap-4">
 							<div class="flex flex-col gap-1 md:gap-4">

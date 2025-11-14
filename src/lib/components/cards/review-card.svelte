@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Star } from '@lucide/svelte';
-	import type { Review } from '@prisma/client';
+	import type { Review } from '$lib/server/prisma';
 	import * as Card from '../ui/card/index';
 
 	interface Props {
@@ -16,7 +16,7 @@
 		</Card.Title>
 		<Card.Description>
 			<div class="flex items-center">
-				{#each Array(review.rating) as _, i}
+				{#each Array(review.rating) as _, i (i)}
 					<Star class="text-primary w-5 h-auto" />
 				{/each}
 			</div>

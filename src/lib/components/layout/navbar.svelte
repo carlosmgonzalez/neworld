@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ShoppingCart } from '@lucide/svelte';
-	import type { Cart, CartItem, Product } from '@prisma/client';
+	import type { Cart, CartItem, Product } from '$lib/server/prisma';
 	import Badge from '../ui/badge/badge.svelte';
 	import SunIcon from '@lucide/svelte/icons/sun';
 	import MoonIcon from '@lucide/svelte/icons/moon';
